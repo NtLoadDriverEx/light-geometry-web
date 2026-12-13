@@ -905,7 +905,7 @@ async function countVisitor() {
     const { value } = await response.json();
     if (!Number.isFinite(value)) return;
     localStorage.setItem('counted', '1');
-    visitors = `${value.toLocaleString('en-US')} visitors`;
+    visitors = `${value.toLocaleString('en-US')} ${value === 1 ? 'visitor' : 'visitors'}`;
     updateStatus();
   } catch {
     // No count without the counter or storage.
